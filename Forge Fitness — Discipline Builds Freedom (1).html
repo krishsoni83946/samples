@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forge Fitness — Discipline Builds Freedom</title>
+<meta name="description" content="Forge Fitness: a premium gym community built on strength, discipline and transformation. Enquire on WhatsApp.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--r:#EF0606;--g:#D3CCC7;--o:#EFEEE8;--k2:#0b0b0b;--glass:rgba(255,255,255,.06);--line:rgba(239,238,232,.28);--t2:#ECE7E2;--hd:'Anton','Impact','Arial Narrow',sans-serif;--bd:'Barlow','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0d0c0c;color:var(--o);font:400 16px/1.6 var(--bd);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+main,footer{position:relative;z-index:1;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2.4rem,7vw,5rem)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,10vw,130px) 0}
+.sub{color:var(--t2);max-width:56ch}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.5);border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;font:600 .85rem var(--bd);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--r);background:var(--r);color:#fff;cursor:pointer;border-radius:3px;transition:box-shadow .3s,transform .3s,background .3s}
+.btn:hover{box-shadow:0 0 28px rgba(239,6,6,.65);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--o);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--r)}
+/* nav */
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1180px,100% - 24px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 8px 18px;border-radius:999px}
+.logo{font:400 1.5rem var(--hd);letter-spacing:.08em}.logo b{color:var(--r);font-weight:400}
+.links{display:flex;gap:22px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t2)}
+.links a:hover{color:var(--o)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.nav-r .btn{min-height:40px;padding:0 18px}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--o);width:42px;height:40px;border-radius:50%;cursor:pointer}
+@media(max-width:1020px){.links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;padding:20px;border-radius:14px;background:rgba(10,10,10,.92);border:1px solid var(--line)}.links.open{display:flex}#burger{display:block}}
+/* hero */
+.hero{overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;position:relative;background:radial-gradient(ellipse at 75% 40%,rgba(239,6,6,.5),transparent 58%),linear-gradient(180deg,rgba(0,0,0,.05),#0d0c0c 98%)}
+.hero h1{font-size:clamp(3.4rem,13vw,10.5rem)}
+.hero h1 span{color:var(--r);text-shadow:0 0 40px rgba(239,6,6,.55)}
+.hero p{font-size:1.15rem;color:var(--t2);max-width:46ch;margin:22px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.streak{position:absolute;height:2px;width:40vw;background:linear-gradient(90deg,transparent,var(--r),transparent);opacity:.6;animation:str 6s linear infinite}
+@keyframes str{from{transform:translateX(-60vw)}to{transform:translateX(120vw)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* cards */
+.grid{display:grid;gap:16px;margin-top:44px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{padding:0;overflow:hidden;transform-style:preserve-3d;transition:transform .2s,border-color .3s}
+.card:hover{border-color:rgba(239,6,6,.7)}
+.ph{aspect-ratio:16/10;display:flex;align-items:flex-end;padding:10px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g);background:radial-gradient(circle at 70% 20%,rgba(239,6,6,.65),transparent 62%),repeating-linear-gradient(135deg,#1b1818 0 14px,#242020 14px 28px);transition:transform .6s}
+.card:hover .ph{transform:scale(1.07)}
+.ph-wrap{overflow:hidden}
+.cb{padding:18px}
+.cb h3{font-size:1.5rem;margin-bottom:8px}
+.cb p{margin:0 0 8px;color:var(--t2);font-size:.92rem}
+.cb small{display:block;color:var(--o);opacity:.95;font-size:.82rem;margin-bottom:3px}
+.cb .btn{margin-top:12px;min-height:40px;padding:0 18px;font-size:.74rem}
+.tag{display:inline-block;margin-top:6px;font-size:.66rem;letter-spacing:.12em;color:var(--r);border:1px solid rgba(239,6,6,.5);padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.note{margin-top:30px;font-size:.85rem;color:var(--g);border-left:2px solid var(--r);padding-left:14px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.why div{padding:26px 20px 26px 0;border-bottom:1px solid var(--line)}
+.why svg{width:30px;height:30px;stroke:var(--r);fill:none;stroke-width:1.6;margin-bottom:12px}
+.why h3{font-size:1.3rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,580px);gap:48px;align-items:center}
+.ring-col{display:flex;justify-content:center}
+#ring{width:min(580px,100%);aspect-ratio:1;position:relative;will-change:transform}
+#rc{width:100%;height:100%;display:block}
+.rfb{display:none;position:absolute;inset:6%;border-radius:50%;background:conic-gradient(#000,#EF0606,#000,#EF0606,#000);filter:blur(5px);animation:spin 9s linear infinite;-webkit-mask:radial-gradient(circle,transparent 58%,#000 62%,#000 78%,transparent 82%);mask:radial-gradient(circle,transparent 58%,#000 62%,#000 78%,transparent 82%)}
+#ring.nogl .rfb{display:block}#ring.nogl #rc{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:28px}#ring{width:min(420px,92vw)}}
+.more{text-align:center;margin-top:30px}
+.tiles{grid-template-columns:1fr 1fr 1.3fr;align-items:end}
+.tiles a:nth-child(-n+2) .ph{aspect-ratio:9/16}
+.tiles a:nth-child(3) .ph{aspect-ratio:1}
+section:nth-of-type(even){background:radial-gradient(ellipse at 50% 0,rgba(239,6,6,.16),transparent 65%),#141111}
+code,.note,.sub{overflow-wrap:anywhere}
+.card,.plan,.rev{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+button,.btn,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rvs{display:grid;gap:16px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.rvs .rev{margin:0;padding:24px}.rev p{color:var(--g);margin:10px 0}.stars{color:var(--r);letter-spacing:.15em}
+@media(max-width:760px){nav.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(26,22,22,.96)}#wa.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(24,21,21,.98)}.rv{transform:translateY(18px);transition-duration:.6s}#wa input,#wa select,#wa textarea{font-size:16px}.mas{columns:2 140px}section{padding:56px 0}.hero{padding-top:104px}.cta .btn{flex:1 1 100%}.card:hover .ph,.tiles a:hover .ph{transform:none}}
+/* plans */
+.plan{padding:26px;display:flex;flex-direction:column;gap:6px}
+.plan.pop{border-color:var(--r);box-shadow:0 0 50px rgba(239,6,6,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+.plan .price{font:400 2.6rem var(--hd);color:var(--r)}
+.plan ul{padding-left:18px;margin:8px 0 14px;color:var(--t2);font-size:.9rem}
+.plan .btn{margin-top:auto}
+/* insta + gallery */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:36px}
+.tiles .ph{aspect-ratio:9/12;border-radius:4px}
+.tiles a{overflow:hidden;display:block;position:relative;border-radius:4px}
+.tiles a:hover .ph{transform:scale(1.08)}
+.ig-head{display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.av{width:64px;height:64px;border-radius:50%;border:2px solid var(--r);display:grid;place-items:center;font:400 1.4rem var(--hd);background:#111}
+.mas{columns:3 240px;column-gap:10px;margin-top:40px}
+.mas figure{margin:0 0 10px;overflow:hidden;position:relative;border-radius:4px;break-inside:avoid}
+.mas figcaption{position:absolute;inset:auto 0 0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.mas figure:hover figcaption{opacity:1}
+.mas figure:hover .ph{transform:scale(1.06)}
+.mas .ph{aspect-ratio:auto}
+/* reviews */
+.rate{display:flex;gap:6px;align-items:center;color:var(--r);font-size:1.4rem;margin:18px 0}
+.rev{padding:28px;margin-top:20px}
+/* cta */
+.final{text-align:center;background:radial-gradient(ellipse at 50% 60%,rgba(239,6,6,.3),transparent 60%)}
+.final h2{font-size:clamp(2.8rem,10vw,8rem)}
+.final .sub{margin:20px auto 30px}.final .cta{justify-content:center}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#080707;font-size:.9rem;color:var(--t2)}
+.fg{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer h4{margin:0 0 10px;font:600 .75rem var(--bd);letter-spacing:.16em;text-transform:uppercase;color:var(--o)}
+footer a{display:block;padding:2px 0}footer a:hover{color:var(--r)}
+.copy{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem}
+/* whatsapp */
+#wa-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#128C4A;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 26px rgba(18,140,74,.55)}
+#wa-fab svg{width:30px;height:30px;fill:#fff}
+#wa{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:61;width:min(380px,100% - 36px);max-height:calc(100svh - 120px);overflow:auto;padding:22px;display:none;background:rgba(14,14,14,.82)}
+#wa.open{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+#wa h3{font-size:1.6rem}
+#wa p{color:var(--g);font-size:.9rem;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:500 .74rem var(--bd);padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--o);cursor:pointer}
+.chip.on{background:var(--r);border-color:var(--r)}
+#wa label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin:10px 0 4px}
+#wa input,#wa select,#wa textarea{width:100%;padding:11px 12px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--o);font:inherit;border-radius:3px}
+#wa .btn{width:100%;margin-top:14px;background:#128C4A;border-color:#128C4A}
+#wa-msg{font-size:.8rem;margin-top:8px;color:var(--g);min-height:1.2em}
+#x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--o);font-size:1.4rem;cursor:pointer}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}.hero p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+  <a href="#home" class="logo" aria-label="Forge Fitness home">FORGE<b>/</b>FITNESS</a>
+  <div class="links" id="links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#trainers">Trainers</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </div>
+  <div class="nav-r"><button class="btn" data-wa="Membership enquiry">Join Now</button><button id="burger" aria-label="Menu" aria-expanded="false">☰</button></div>
+</nav>
+
+<main id="home">
+<header class="hero">
+  <i class="streak" style="top:30%"></i><i class="streak" style="top:62%;animation-delay:-3s"></i>
+  <div class="wrap">
+    <h1 class="rv">Discipline<br>builds <span>freedom</span></h1>
+    <p class="rv">More than a gym. We’re a community that pushes you to become your best — physically, mentally and beyond.</p>
+    <div class="cta rv">
+      <button class="btn" data-wa="Membership enquiry">Start your journey</button>
+      <a class="btn ghost" href="#membership">Explore memberships</a>
+      <a class="btn ghost" href="#about">Watch our story</a>
+    </div>
+  </div>
+</header>
+
+<section id="about"><div class="wrap split"><div class="split-l">
+  <h2 class="rv">Why choose<br>Forge Fitness?</h2>
+  <p class="sub rv">Built around results, coaching and a community that shows up. Items below are brand promises — owner to confirm each before launch.</p>
+  <div class="why" id="why"></div></div><div class="ring-col" aria-hidden="true"><div id="ring"><canvas id="rc"></canvas><div class="rfb"></div></div></div>
+</div></section>
+
+<section id="programs"><div class="wrap">
+  <h2 class="rv">Programs &amp;<br>services</h2>
+  <p class="sub rv">Pick a focus, then enquire. Every card is editable in the CONFIG block at the top of the script.</p>
+  <div class="grid g3" id="svc"></div>
+  <div class="more"><button class="btn ghost" id="vall" aria-expanded="false">View all 18 services</button></div>
+  <p class="note">Services are listed as <b>proposed</b> and are not confirmed as available until the gym owner approves the list.</p>
+</div></section>
+
+<section id="trainers"><div class="wrap">
+  <h2 class="rv">Meet the<br>coaches</h2>
+  <p class="sub rv">Placeholder profiles only. Names, certifications and experience will be added once the owner supplies verified details.</p>
+  <div class="grid g3" id="tr"></div>
+</div></section>
+
+<section id="membership"><div class="wrap">
+  <h2 class="rv">Membership</h2>
+  <p class="sub rv">Prices and inclusions are placeholders until confirmed by the owner.</p>
+  <div class="grid g3" id="pl"></div>
+</div></section>
+
+<section id="insta"><div class="wrap">
+  <h2 class="rv">Follow the<br>Forge journey</h2>
+  <div class="ig-head"><div class="av">F</div><div><b id="ig-user">@your_instagram_username</b><br><span class="sub">Placeholder tiles — not a live feed.</span></div><a class="btn" id="ig-btn" target="_blank" rel="noopener">Follow us</a></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="note">To go live: paste Instagram’s official embed code for each post/reel into the <code>embed</code> field, or connect a verified feed widget.</p>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2 class="rv">Inside<br>the forge</h2>
+  <div class="mas" id="mas"></div>
+  <p class="note">Replace each slot with real photography of the actual gym — see the README steps in my reply.</p>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <h2 class="rv">Real people.<br>Real results.</h2>
+  <div class="rate" aria-label="Rating pending">★★★★★ <span class="sub" style="font-size:1rem">Rating and review count will appear once your Google listing is connected.</span></div>
+  <div class="rvs" id="rvs"></div>
+  <p class="note">These are <b>placeholders</b>, not real reviews. Add verified Google reviews to <code>REVIEWS</code> in CONFIG, or connect your Place ID.</p>
+  <div class="cta" style="margin-top:22px"><a class="btn ghost" id="gr" target="_blank" rel="noopener">Google Reviews</a><a class="btn" id="gw" target="_blank" rel="noopener">Write a review</a></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="rv">Let’s build a<br>stronger you</h2>
+  <p class="sub rv">Take the first step. Join today and become part of a community that keeps you motivated, supported and unstoppable.</p>
+  <div class="cta"><button class="btn" data-wa="Membership enquiry">Join Forge Fitness</button><button class="btn ghost" data-wa="General enquiry">Enquire on WhatsApp</button></div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="fg">
+    <div><div class="logo">FORGE<b>/</b>FITNESS</div><p>Discipline builds freedom. A premium fitness community.</p></div>
+    <div><h4>Explore</h4><a href="#about">About</a><a href="#programs">Programs</a><a href="#trainers">Trainers</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a></div>
+    <div><h4>Contact</h4><span id="f-addr"></span><br><span id="f-hrs"></span><a id="f-wa" target="_blank" rel="noopener">WhatsApp</a><a id="f-ig" target="_blank" rel="noopener">Instagram</a><a id="f-map" target="_blank" rel="noopener">Directions</a><a id="f-gr" target="_blank" rel="noopener">Google Reviews</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Forge Fitness. All rights reserved.</div>
+</div></footer>
+
+<button id="wa-fab" aria-label="Enquire on WhatsApp" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3 5.5c.3 0 .6 0 .8.5l.8 1.9c.1.3 0 .5-.2.7l-.5.6c.8 1.5 2 2.600 3.600 3.300l.7-.8c.2-.2.4-.3.7-.2l1.800.9c.3.1.4.3.4.5 0 .8-.6 1.600-1.500 1.800C13.500 18 7 15 7 10c0-1.500 1-2.500 2-2.500z"/></svg></button>
+<div id="wa" class="glass" role="dialog" aria-label="WhatsApp enquiry">
+  <button id="x" aria-label="Close">×</button>
+  <h3>Hey, champion</h3>
+  <p>Tell us what you’re after and we’ll continue the chat on WhatsApp.</p>
+  <div class="chips" id="chips"></div>
+  <label for="n">Name</label><input id="n" autocomplete="name">
+  <label for="p">Phone</label><input id="p" type="tel" autocomplete="tel">
+  <label for="s">Interested service</label><select id="s"></select>
+  <label for="m">Message (optional)</label><textarea id="m" rows="2"></textarea>
+  <button class="btn" id="send">Send enquiry on WhatsApp</button>
+  <div id="wa-msg" role="status"></div>
+</div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ================= CONFIG — OWNER EDITS HERE ================= */
+const CONFIG={
+  WHATSAPP_NUMBER:"91XXXXXXXXXX",            // country code + number, digits only, no "+"
+  INSTAGRAM_URL:"https://www.instagram.com/INSTAGRAM_USERNAME/", // [INSTAGRAM_PROFILE_URL]
+  INSTAGRAM_USER:"@INSTAGRAM_USERNAME",
+  GOOGLE_REVIEWS_URL:"https://www.google.com/maps/place/?q=place_id:GOOGLE_MAPS_PLACE_ID", // [GOOGLE_REVIEWS_URL]
+  GOOGLE_WRITE_REVIEW_URL:"https://search.google.com/local/writereview?placeid=GOOGLE_MAPS_PLACE_ID",
+  MAPS_URL:"https://www.google.com/maps/search/?api=1&query=Forge+Fitness",
+  ADDRESS:"[Gym address]",HOURS:"[Opening hours]"
+};
+/* title | description | benefit | audience */
+const SERVICES=[
+["Strength Training","Progressive barbell and machine work.","Power, bone density","Anyone ready to lift"],
+["Personal Training","One-to-one coaching.","Tailored attention","Goal-specific clients"],
+["Weight Loss Programs","Structured fat-loss training.","Sustainable results","Weight-loss seekers"],
+["Muscle Building","Hypertrophy-focused programming.","Size and shape","Intermediate lifters"],
+["Body Transformation","Full-body, goal-led programmes.","Visible change","Committed members"],
+["Cardio Training","Heart-healthy conditioning.","Stamina","All levels"],
+["HIIT Workouts","Short, intense intervals.","Efficient burn","Busy schedules"],
+["Functional Training","Movements for real life.","Balance, mobility","All ages"],
+["Cross Training","Mixed-modality sessions.","Variety, fitness","Active members"],
+["Endurance Training","Build lasting capacity.","Stamina","Athletes, runners"],
+["Flexibility & Mobility","Stretch and joint care.","Range, recovery","Everyone"],
+["Core Training","Trunk strength and control.","Stability","All levels"],
+["Beginner Fitness Programs","Gentle, guided start.","Confidence","First-timers"],
+["Advanced Fitness Programs","High-intensity progressions.","Break plateaus","Experienced lifters"],
+["Group Training Sessions","Train with the community.","Motivation","Social trainers"],
+["Fitness Assessment","Baseline check and goals.","Clear starting point","New members"],
+["Nutrition Guidance","Eating to support training.","Better fuel","Anyone"],
+["Customized Workout Plans","Plans built around you.","Personal fit","Any goal"]];
+const TRAINERS=["Head Fitness Trainer","Personal Trainer","Strength & Conditioning Coach","Weight Loss Coach","Muscle Building Specialist","Functional Training Coach","Cardio & Endurance Coach","Nutrition Coach"];
+const PLANS=[["Monthly Membership","1 month"],["Quarterly Membership","3 months"],["Half-Yearly Membership","6 months",1],["Annual Membership","12 months"],["Personal Training Package","Sessions as agreed"]];
+const REVIEWS=[]; // add verified ones: {name:"Real name",stars:5,text:"Exact review text"}
+const WHY=[["Modern gym equipment","M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"],["Certified trainers","M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"],["Personalized workout plans","M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"],["Flexible memberships","M3 12h18M13 6l6 6-6 6"],["Clean & safe environment","M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"],["Supportive fitness community","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 7 1 7 5"],["Goal-oriented training","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"],["Nutrition guidance","M12 21c-5 0-8-4-8-9 3 0 5 1 8 1s5-1 8-1c0 5-3 9-8 9zM12 9V3"],["Results-focused approach","M3 17l6-6 4 4 8-8M15 7h6v6"]];
+/* ============================================================ */
+const $=s=>document.querySelector(s),H=(el,h)=>el.innerHTML=h;
+const num=CONFIG.WHATSAPP_NUMBER.replace(/\D/g,"");
+H($("#why"),WHY.map(w=>`<div class="rv"><svg viewBox="0 0 24 24"><path d="${w[1]}"/></svg><h3>${w[0]}</h3></div>`).join(""));
+H($("#svc"),SERVICES.map((s,i)=>`<article class="glass card rv${i>7?" extra":""}" ${i>7?"hidden":""}><div class="ph-wrap"><div class="ph">Photo slot · ${s[0]}</div></div><div class="cb"><h3>${s[0]}</h3><p>${s[1]}</p><small>Benefits: ${s[2]}</small><small>Suitable for: ${s[3]}</small><span class="tag">Availability to be confirmed</span><br><button class="btn" data-wa="${s[0]}">Enquire now</button></div></article>`).join(""));
+H($("#tr"),TRAINERS.slice(0,4).map(t=>`<article class="glass card rv"><div class="ph-wrap"><div class="ph">Trainer photo slot</div></div><div class="cb"><h3>[Trainer name]</h3><p>${t}</p><small>Experience: [to be provided]</small><small>Certifications: [to be provided]</small><small>Philosophy: [to be provided]</small><span class="tag">Placeholder</span><br><button class="btn" data-wa="Personal Training">Personal training enquiry</button></div></article>`).join(""));
+H($("#pl"),PLANS.map(p=>`<article class="glass plan rv ${p[2]?"pop":""}">${p[2]?'<span class="tag" style="align-self:flex-start;background:var(--r);color:#fff">Most popular</span>':""}<h3>${p[0]}</h3><div class="price">[Price]</div><div>${p[1]}</div><ul><li>[Included facilities]</li><li>[Training benefits]</li></ul><button class="btn" data-wa="${p[0]}">Join now</button></article>`).join(""));
+H($("#tiles"),["Reel 1","Reel 2","Post 1"].map((t,i)=>`<a href="${CONFIG.INSTAGRAM_URL}" target="_blank" rel="noopener" aria-label="Open Instagram"><div class="ph">${t}</div></a>`).join(""));
+H($("#mas"),[["Gym interior",300],["Equipment",200],["Workout sessions",260],["Trainers",220],["Group training",320],["Transformations",240]].map(g=>`<figure class="rv"><div class="ph" style="height:${g[1]}px">Photo slot · ${g[0]}</div><figcaption>${g[0]}</figcaption></figure>`).join(""));
+$("#ig-user").textContent=CONFIG.INSTAGRAM_USER;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+H($("#rvs"),(REVIEWS.length?REVIEWS:[0,1,2].map(()=>null)).map(r=>r?`<article class="glass rev rv"><div class="stars">${"★".repeat(r.stars||5)}</div><p>${esc(r.text)}</p><b>${esc(r.name)}</b></article>`:`<article class="glass rev rv"><div class="stars" style="color:var(--g)">☆☆☆☆☆</div><p>Sample placeholder — a verified customer review will appear here.</p><b>[Reviewer name]</b> <span class="tag">Placeholder</span></article>`).join(""));
+[["#ig-btn","INSTAGRAM_URL"],["#f-ig","INSTAGRAM_URL"],["#gr","GOOGLE_REVIEWS_URL"],["#f-gr","GOOGLE_REVIEWS_URL"],["#gw","GOOGLE_WRITE_REVIEW_URL"],["#f-map","MAPS_URL"]].forEach(([s,k])=>$(s).href=CONFIG[k]);
+$("#f-wa").href="https://wa.me/"+num;$("#f-addr").textContent=CONFIG.ADDRESS;$("#f-hrs").textContent=CONFIG.HOURS;$("#yr").textContent=new Date().getFullYear();
+/* nav */
+const lk=$("#links"),bg=$("#burger");
+bg.onclick=()=>{const o=lk.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+lk.onclick=e=>{if(e.target.tagName=="A")lk.classList.remove("open")};
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+/* 3D tilt (fine pointers only, rAF-throttled) */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){let cur=null,raf=0;document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(c!==cur){if(cur)cur.style.transform="";cur=c}if(!c||raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateX(${-dy*7}deg) rotateY(${dx*9}deg) translateY(-4px)`})},{passive:true})}
+/* WhatsApp */
+const wa=$("#wa"),fab=$("#wa-fab"),sel=$("#s"),msg=$("#wa-msg");
+const CATS=["Membership enquiry","Personal Training","General enquiry"];
+H(sel,["Not sure yet",...CATS.slice(0,2),...SERVICES.map(s=>s[0])].map(o=>`<option>${o}</option>`).join(""));
+H($("#chips"),CATS.map(c=>`<button type="button" class="chip" data-c="${c}">${c}</button>`).join(""));
+function openWA(v){wa.classList.add("open");fab.setAttribute("aria-expanded","true");if(v){[...sel.options].forEach(o=>{if(o.text==v)sel.value=v});document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.c==v))}$("#n").focus()}
+function closeWA(){wa.classList.remove("open");fab.setAttribute("aria-expanded","false")}
+fab.onclick=()=>wa.classList.contains("open")?closeWA():openWA();$("#x").onclick=closeWA;
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeWA()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-wa]");if(b)openWA(b.dataset.wa)});
+$("#chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x==c));sel.value=c.dataset.c};
+$("#send").onclick=()=>{
+  const n=$("#n").value.trim(),p=$("#p").value.trim();
+  if(!n||p.replace(/\D/g,"").length<7){msg.textContent="Please enter your name and a valid phone number.";return}
+  if(num.length<8||/X/i.test(CONFIG.WHATSAPP_NUMBER)){msg.textContent="Owner setup needed: add the gym’s WhatsApp number in CONFIG.";return}
+  const t=`Hello Forge Fitness!\n\nI am interested in joining your gym.\n\nName: ${n}\nPhone: ${p}\nInterested Service: ${sel.value}\nMessage: ${$("#m").value.trim()||"-"}\n\nPlease share the membership details and further information.`;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(t)}`,"_blank","noopener");
+  msg.textContent="WhatsApp is opening — please press Send there to deliver your enquiry.";
+};
+/* View all services */
+$("#vall").onclick=()=>{const b=$("#vall"),o=b.getAttribute("aria-expanded")!="true";document.querySelectorAll(".extra").forEach(e=>{e.hidden=!o;if(o)e.classList.add("in")});b.setAttribute("aria-expanded",o);b.textContent=o?"Show fewer":"View all 18 services"};
+/* Energy ring: swirling red shader trails + tomoe eye + floating dumbbell */
+addEventListener("DOMContentLoaded",()=>{new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();ring()}},{rootMargin:"300px"}).observe($("#ring"))});
+function ring(){
+ const box=$("#ring"),cv=$("#rc");
+ if(typeof THREE==="undefined"){box.classList.add("nogl");return}
+ const VS="varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}";
+ const FS=`precision highp float;uniform float uT,uL;varying vec2 v;
+float sd(float d,float w){return 1.-smoothstep(w*.6,w,d);}
+void main(){
+ float r=length(v),a=atan(v.y,v.x),t=uT,I=0.;
+ for(int i=0;i<5;i++){float f=float(i);if(f>=uL)break;
+  float sp=.45+.17*f,dr=mod(f,2.)<1.?1.:-1.;
+  float R=.8+(f-2.)*.032+.045*sin(a*(2.+f)+t*sp*dr)+.02*sin(a*5.-t*sp*1.7+f*2.);
+  float d=abs(r-R),tr=.5+.5*sin(a*(1.+f)-t*sp*dr*1.3+f*1.7);
+  I+=exp(-d*d/(.00012+.00007*f))*(.4+1.5*pow(tr,3.))+exp(-d*14.)*.09*tr;}
+ I+=exp(-abs(r-.8)*5.)*.15*(.8+.2*sin(t*1.8));
+ float em=1.-smoothstep(.56,.62,r);
+ float tm=0.;
+ for(int k=0;k<3;k++){float a0=t*.4+float(k)*2.0944;vec2 c=.47*vec2(cos(a0),sin(a0));
+  tm+=sd(length(v-c),.06);
+  float w=-(mod(a-a0+3.1416,6.2832)-3.1416)/.75;
+  tm+=sd(abs(r-.47),.05*(1.-w)+.002)*step(0.,w)*step(w,1.);}
+ tm=min(tm,1.);
+ float rg=exp(-pow((r-.2)/.008,2.))+exp(-pow((r-.34)/.008,2.))+1.3*exp(-pow((r-.59)/.012,2.));
+ float sw=pow(.5+.5*sin(a*6.-r*20.+t*2.),4.)*.3;
+ vec3 red=vec3(.94,.02,.02);
+ vec3 col=red*I*1.5+mix(red,vec3(1.,.9,.85),smoothstep(.8,2.2,I))*smoothstep(.8,2.2,I)*I*.6;
+ vec3 eye=mix(vec3(.18,0.,.01),vec3(.62,0.,.03),smoothstep(.05,.58,r))*(1.-tm*.95)*(1.-(1.-smoothstep(.05,.07,r))*.9);
+ col+=(eye+rg*vec3(1.,.25,.2)*.9+red*sw)*em;
+ col*=1.-smoothstep(.9,1.,r);
+ col=1.-exp(-col*1.9);
+ gl_FragColor=vec4(col,clamp(max(col.r,max(col.g,col.b)),0.,1.));}`;
+ try{
+  const mob=innerWidth<760,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:!mob});
+  R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=4.8;
+  const U={uT:{value:3},uL:{value:mob?3:5}};
+  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:VS,fragmentShader:FS})));
+  sc.add(new THREE.AmbientLight(0xffffff,.45));
+  const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(-3,4,5);sc.add(dl);
+  const rim=new THREE.PointLight(0xef0606,3,12);rim.position.set(2.5,-1.5,1.5);sc.add(rim);
+  const rim2=new THREE.PointLight(0xff4040,1.6,12);rim2.position.set(-2.5,-2,-.5);sc.add(rim2);
+  const mB=new THREE.MeshStandardMaterial({color:0x0a0a0a,metalness:.8,roughness:.3}),mRd=new THREE.MeshStandardMaterial({color:0xf4f4f4,metalness:.45,roughness:.28,emissive:0x151515});
+  const db=new THREE.Group(),cy=(rd,l,m,x)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rd,rd,l,28),m);o.rotation.z=Math.PI/2;o.position.x=x;db.add(o)};
+  cy(.12,2.4,mB,0);[-1,1].forEach(s=>{cy(.6,.3,mRd,s*.85);cy(.45,.25,mB,s*1.12);cy(.16,.08,mRd,s*1.3)});
+  const out=new THREE.Group();out.scale.setScalar(.46);out.position.z=.3;out.add(db);sc.add(out);
+  const PN=mob?60:140,pos=new Float32Array(PN*3),pr=[],pt=[];
+  for(let i=0;i<PN;i++){pr.push(1.3+Math.random()*.38);pt.push(Math.random()*6.283)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"#fff");gr.addColorStop(.3,"#ff3030");gr.addColorStop(1,"rgba(239,6,6,0)");x.fillStyle=gr;x.fillRect(0,0,32,32);
+  sc.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.07,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+  const rs=()=>{const w=box.clientWidth||340;R.setSize(w,w,false)};rs();new ResizeObserver(rs).observe(box);
+  let t=3,sp=.5,vis=true,on=false,last=0;
+  const frame=dt=>{t+=dt;U.uT.value=t;
+   for(let i=0;i<PN;i++){pr[i]+=dt*.05;if(pr[i]>1.68)pr[i]=1.3;pt[i]+=dt*.12*(i%2?1:-1);pos[i*3]=Math.cos(pt[i])*pr[i];pos[i*3+1]=Math.sin(pt[i])*pr[i];pos[i*3+2]=Math.sin(i)*.3}
+   pg.attributes.position.needsUpdate=true;
+   out.position.y=Math.sin(t*1.1)*.07;out.rotation.z=.65+(sp-.5)*.35;db.rotation.x=t*.5;db.rotation.y=Math.sin(t*.45)*.4;
+   R.render(sc,cam)};
+  function loop(n){if(!vis){on=false;return}frame(Math.min((n-last)/1000,.05));last=n;requestAnimationFrame(loop)}
+  frame(0);
+  if(!still)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}}).observe(box);
+  if(typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined"&&!still&&!mob){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});gsap.fromTo("#ring",{yPercent:7},{yPercent:-7,ease:"none",scrollTrigger:{trigger:"#about",start:"top bottom",end:"bottom top",scrub:true,onUpdate:s=>sp=s.progress}})}
+ }catch(e){box.classList.add("nogl")}
+}
+</script>
+</body>
+</html>
